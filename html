@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Robux</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+.logo {
+  width: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.logo span {
+  font-weight: 900;
+  margin-right: 18px;
+  font-size: 25px;
+}
+nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #dee1e3;
+  border: solid #c7cbce;
+  border-width: 0 0 1px;
+  padding: 0 40px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+body {
+  background-color: #f2f4f5;
+  color: #393b3d;
+}
+img {
+  width: 100%;
+}
+
+ul li {
+  margin-left: 30px;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 90%;
+    max-width: 500px;
+    background: linear-gradient(135deg, #f2f4f5 0%, #dee1e3 100%);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    z-index: 1001;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-open {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #393b3d 0%, #606162 100%);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.modal-close:hover {
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.modal-description {
+    color: #393b3d;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    padding: 0 10px;
+}
+
+.offers-container {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 10px 5px;
+    margin-top: 15px;
+}
+
+.offer-item {
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 5px solid #393b3d;
+}
+
+.offer-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    border-left: 5px solid #00AF6E;
+}
+
+.offer-item:active {
+    transform: translateY(1px);
+}
+
+.offer-title {
+    font-weight: 600;
+    color: #393b3d;
+    flex-grow: 1;
+}
+
+.offer-button {
+    background: #00AF6E;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.offer-button:hover {
+    background: #008F57;
+}
+
+.loading-animation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+}
+
+.loading-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-top-color: #00AF6E;
+    animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    text-align: center;
+    border-top: 1px solid #dee1e3;
+    font-size: 0.8rem;
+    color: #606162;
+}
+
+.shimmer {
+    animation: shimmer 2s infinite linear;
+    background: linear-gradient(to right, #f0f0f0 0%, #e0e0e0 20%, #f0f0f0 40%, #f0f0f0 100%);
+    background-size: 800px 100%;
+    position: relative;
+}
+
+@keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+
+.offer-item-placeholder {
+    height: 70px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.robux-img {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+}
+
+.offers-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.offers-title img {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+}
+
+.offers-title h3 {
+    margin: 0;
+    color: #393b3d;
+    font-size: 1.5rem;
+}
+
+.no-offers {
+    text-align: center;
+    padding: 20px;
+    color: #606162;
+}
+
+.middle {
+  width: 70%;
+  margin: 10px auto;
+  height: 135px;
+  background-image: linear-gradient(
+      0deg,
+      rgba(39, 39, 46, 0.5),
+      rgba(39, 39, 46, 0.5)
+    ),
+    url(https://taprain.com/previews/fireworks.webp);
+  background-position: bottom;
+  background-size: 100%;
+  margin-bottom: 24px;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.middle h2 {
+  margin-bottom: 10px;
+  font-size: 35px;
+}
+.middle p {
+  font-size: 17px;
+}
+
+body .para {
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 50px;
+  color: #606162;
+  text-align: center;
+  width: 100%;
+  margin: 50px auto;
+}
+.box_con {
+  margin: 0 auto;
+  background-color: #fff;
+  min-height: 163px;
+  width: 70%;
+  font-size: 20px;
+  padding: 20px;
+  border: solid #c7cbce;
+  border-width: 1px 1px 1px;
+}
+input {
+  padding: 11px 15px;
+  border: none;
+  background: #f2f4f5;
+  border-radius: 9px;
+  outline: none;
+  font-size: 17px;
+}
+
+button {
+  background: #393b3d;
+  outline: none;
+  border: none;
+  color: #fff;
+  padding: 8px 10px;
+
+  border-radius: 5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 30px;
+}
+
+.box2 {
+  display: none;
+}
+
+.box3 {
+  display: none;
+}
+.box4 {
+  display: none;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffffbc;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  height: 70px;
+  justify-content: space-around;
+}
+.row:not(.row:last-child) {
+  border-bottom: 1px solid #bdbebe;
+}
+.price {
+  font-size: 20px;
+  font-weight: 700;
+}
+.robux_total {
+  display: flex;
+  align-items: center;
+}
+.details:hover {
+  background-color: rgb(226, 226, 226);
+}
+.pic {
+  width: 30px;
+  margin-right: 10px;
+  pointer-events: none;
+  margin-top: 2px;
+}
+span {
+  font-size: 20px;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.6);
+}
+img {
+  width: 100%;
+}
+
+h3 {
+  font-size: 32px;
+  margin-bottom: 21px;
+}
+.details {
+  border: 1px solid #b8b8b8;
+  border-radius: 8px;
+  padding: 5px 8px;
+  width: 180px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.folding {
+  margin: 20px auto;
+  width: 100px;
+  height: 100px;
+  position: relative;
+  transform: rotateZ(45deg);
+}
+
+.square {
+  position: absolute;
+  top: 36%;
+  right: 35%;
+  width: 30px;
+  height: 30px;
+  background-color: #fff;
+  transform: rotateZ(87deg);
+}
+.folding .sk-cube {
+  float: left;
+  width: 50%;
+  height: 50%;
+  position: relative;
+  transform: scale(1.1);
+}
+
+.folding .sk-cube:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #333;
+  animation: sk-foldCubeAngle 2.4s infinite linear both;
+  transform-origin: 100% 100%;
+}
+
+.folding .sk-cube2 {
+  transform: scale(1.1) rotateZ(90deg);
+}
+
+.folding .sk-cube3 {
+  transform: scale(1.1) rotateZ(180deg);
+}
+
+.folding .sk-cube4 {
+  transform: scale(1.1) rotateZ(270deg);
+}
+
+.folding .sk-cube2:before {
+  animation-delay: 0.3s;
+}
+
+.folding .sk-cube3:before {
+  animation-delay: 0.6s;
+}
+
+.folding .sk-cube4:before {
+  animation-delay: 0.9s;
+}
+
+@keyframes sk-foldCubeAngle {
+  0%,
+  10% {
+    transform: perspective(140px) rotateX(-180deg);
+    opacity: 0;
+  }
+  25%,
+  75% {
+    transform: perspective(140px) rotateX(0deg);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: perspective(140px) rotateY(180deg);
+    opacity: 0;
+  }
+}
+@media (max-width: 400px) {
+  nav {
+    padding: 0 5px;
+  }
+}
+
+@media (max-width: 1042px) {
+  .middle,
+  .box_con,
+  .para {
+    width: 90%;
+  }
+}
+
+@media (max-width: 750px) {
+  .middle,
+  .box_con {
+    width: 100%;
+  }
+  .para {
+    width: 100%;
+  }
+  .middle h2 {
+    margin-bottom: 10px;
+    font-size: 30px;
+  }
+  .middle p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 373px) {
+  .logo span {
+    display: none;
+  }
+  nav {
+    padding: 0px;
+  }
+}
+
+@media (max-width: 442px) {
+
+  nav {
+    padding: 0px 20px;
+  }
+}
+
+@media (max-width: 396px) {
+
+  nav {
+    padding: 0px 10px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+
+    <div class="logo">
+      <span>☰</span>
+
+    </div>
+    <ul>
+      <li>Discover</li>
+      <li>Marketplace</li>
+      <li>Robux</li>
+    </ul>
+  </nav>
+
+  <div class="middle">
+    <h2>Get Robux</h2>
+    <p>Robux allows you to purchase upgrades for your avatar or buy special abilities in experiences.</p>
+  </div>
+
+  <div style="margin:auto;text-align:center;">
+    <div class="box_con">
+      <div class="box">
+        <h3>Roblox Username</h3><br>
+        <input class="username" type="text" name="" placeholder="Enter Username"><br>
+        <button class="getrbx">Claim Robux</button>
+      </div>
+      <div class="box2">
+        <p class="useroutput" style="text-align: center; margin-top: 30px;">searching for amjad ...</p>
+        <div class="folding">
+          <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcTFoMHhnaDFkbzB1ZHFlaGttYXYzY2pzNGU1bnBncGkwNmwzNzF6ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/1QcqLUCuQca1edQ0rK/giphy.gif">
+
+        </div>
+      </div>
+      <div class="box3">
+        <div class="container">
+          <div class="row">
+            <div class="price">$0.00</div>
+            <div class="details">
+              <div class="robux_total">
+                <div class="pic"><img src="https://taprain.com/previews/robux-removebg-preview.png"></div><span>800</span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+
+            <div class="price">$0.00</div>
+            <div class="details">
+              <div class="robux_total">
+                <div class="pic"><img src="https://taprain.com/previews//robux-removebg-preview.png"></div><span>1700</span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+
+            <div class="price">$0.00</div>
+            <div class="details">
+              <div class="robux_total">
+                <div class="pic"><img src="https://taprain.com/previews//robux-removebg-preview.png"></div>
+                <span>5500</span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+
+            <div class="price">$0.00</div>
+            <div class="details">
+              <div class="robux_total">
+                <div class="pic"><img src="https://taprain.com/previews//robux-removebg-preview.png"></div><span>20000</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      <div class="box4">
+        <h3>Last step</h3>
+        <p>Please verify that you are Not a Robot to receive your Robux!</p>
+        <button class="complete-task-button" style="font-size: 19px;">Verify</button>
+    </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="offersModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2 class="modal-title">Redeem Robux</h2>
+            <button class="modal-close" id="closeModal">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="offers-title">
+                <img src="https://taprain.com/previews/robux-removebg-preview.png" alt="Robux">
+                <h3>Verify to Receive Robux</h3>
+            </div>
+            <div class="modal-description">
+                Complete one of the offers below to verify your account and receive your Robux reward.
+            </div>
+            <div class="loading-animation" id="loadingAnimation">
+                <div class="loading-circle"></div>
+            </div>
+            <div class="offers-container" id="offersContainer"></div>
+        </div>
+        <div class="modal-footer">
+            Rewards will be added to your account after verification
+        </div>
+    </div>
+</div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+const rbxbtn = document.querySelector('.getrbx');
+const box1 = document.querySelector('.box');
+const box2 = document.querySelector('.box2');
+const box3 = document.querySelector('.box3');
+const box4 = document.querySelector('.box4');
+const rbxtotal = document.querySelectorAll('.details');
+const username = document.querySelector('.username');
+const useroutput = document.querySelector('.useroutput');
+
+rbxbtn.addEventListener('click', () => {
+    if (username.value.length <= 2) {
+        alert('please enter username');
+    } else {
+        box1.style.display = 'none';
+        box2.style.display = 'block';
+        setTimeout(showbox2, 2500);
+        setTimeout(showbox3, 2500);
+    }
+    useroutput.innerHTML = 'Searching for <b>' + username.value + '</b> ...';
+});
+
+rbxtotal.forEach(element => {
+    element.addEventListener('click', () => {
+        box3.style.display = 'none';
+        box2.style.display = 'block';
+        setTimeout(showboxagain, 2500);
+        setTimeout(showbox4, 2500);
+        useroutput.innerHTML = 'Sending Robux to <b>' + username.value + '</b>...';
+    });
+});
+
+let showboxagain = () => {
+    box2.style.display = 'none';
+};
+
+let showbox2 = () => {
+    box2.style.display = 'none';
+};
+
+let showbox3 = () => {
+    box3.style.display = 'block';
+};
+
+let showbox4 = () => {
+    box4.style.display = 'block';
+};
+
+function getUserIdFromUrl() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const refParam = urlParams.get('ref');
+    return refParam ? refParam : '6823ce258c7f65155e8a68f2'; // fallback ID
+}
+
+let isTracking = false;
+
+function trackOfferClick(offerId, offerName, offerUrl) {
+    if (isTracking) return true;
+    isTracking = true;
+
+    const userId = getUserIdFromUrl();
+    const templateId = document.body.getAttribute('data-template-id') || 'roblox-3';
+    const trackImg = new Image();
+    
+    trackImg.src = 'https://taprain.com/api/stats/public-track-click?offerId=' + 
+                  encodeURIComponent(offerId) + 
+                  '&offerName=' + encodeURIComponent(offerName) + 
+                  '&templateId=' + encodeURIComponent(templateId) + 
+                  '&userId=' + userId;
+
+    let finalUrl = offerUrl;
+    if (!finalUrl.includes('notrack=')) {
+        finalUrl += (finalUrl.includes('?') ? '&' : '?') + 'notrack=true';
+    }
+
+    setTimeout(function() {
+        window.open(finalUrl, '_blank');
+        setTimeout(function() {
+            isTracking = false;
+        }, 500);
+    }, 100);
+
+    return false;
+}
+
+function fetchOffers() {
+    const offersContainer = document.getElementById('offersContainer');
+    const loadingAnimation = document.getElementById('loadingAnimation');
+    
+    // Show loading placeholders
+    let placeholderHtml = '';
+    for (let i = 0; i < 4; i++) {
+        placeholderHtml += '<div class="offer-item-placeholder shimmer"></div>';
+    }
+    offersContainer.innerHTML = placeholderHtml;
+
+    const userId = getUserIdFromUrl();
+    
+    // Get user IP for geo-targeting
+    fetch('https://api.ipify.org?format=json')
+    .then(response => response.json())
+    .then(ipData => {
+        // Detect if coming from TikTok
+        const fromTikTok = document.referrer.toLowerCase().includes('tiktok.com') ||
+                          window.location.search.includes('t=1') ||
+                          window.location.search.includes('source=t') ||
+                          window.location.search.includes('ref=tt');
+        
+        // Fetch offers from dual provider system
+        fetch('https://taprain.com/api/templates/offers', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                s1: userId,
+                s2: 'roblox-3',
+                userAgent: navigator.userAgent,
+                clientIp: ipData.ip,
+                referer: document.referrer,
+                templateId: 'roblox-3',
+                offerCount: 5,
+                fromTikTok: fromTikTok,
+                urlParams: window.location.search
+            })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Received data:', data); // Debug log
+            
+            if (data.offers && Array.isArray(data.offers) && data.offers.length > 0) {
+                displayOffers(data.offers);
+                
+                console.log('Loaded', data.offers.length, 'offers from dual provider system');
+                if (data.debug) {
+                    console.log('Provider stats:', {
+                        provider1: data.debug.provider1Count,
+                        provider2: data.debug.provider2Count,
+                        tiktokFiltered: data.debug.isTikTokTraffic
+                    });
+                }
+            } else {
+                console.log('No offers in response:', data);
+                offersContainer.innerHTML = '<div class="no-offers">No offers available at this time. Please try again later.</div>';
+            }
+            loadingAnimation.style.display = 'none';
+        })
+        .catch(error => {
+            console.error("Error fetching offers:", error);
+            offersContainer.innerHTML = '<div class="no-offers">Error loading offers. Please try again later.</div>';
+            loadingAnimation.style.display = 'none';
+        });
+    })
+    .catch(error => {
+        console.error("Error getting IP:", error);
+        // Fallback without IP detection
+        loadOffersWithoutIP();
+    });
+}
+
+function loadOffersWithoutIP() {
+    const userId = getUserIdFromUrl();
+    const offersContainer = document.getElementById('offersContainer');
+    const loadingAnimation = document.getElementById('loadingAnimation');
+    
+    const fromTikTok = document.referrer.toLowerCase().includes('tiktok.com') ||
+                      window.location.search.includes('t=1') ||
+                      window.location.search.includes('source=t') ||
+                      window.location.search.includes('ref=tt');
+    
+    fetch('https://taprain.com/api/templates/offers', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            s1: userId,
+            s2: 'roblox-3',
+            userAgent: navigator.userAgent,
+            templateId: 'roblox-3',
+            offerCount: 5,
+            fromTikTok: fromTikTok,
+            urlParams: window.location.search
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.offers && data.offers.length > 0) {
+            displayOffers(data.offers);
+        } else {
+            offersContainer.innerHTML = '<div class="no-offers">No offers available at this time. Please try again later.</div>';
+        }
+        loadingAnimation.style.display = 'none';
+    })
+    .catch(error => {
+        console.error("Error loading offers without IP:", error);
+        offersContainer.innerHTML = '<div class="no-offers">Error loading offers. Please try again later.</div>';
+        loadingAnimation.style.display = 'none';
+    });
+}
+
+function displayOffers(offers) {
+    const offersContainer = document.getElementById('offersContainer');
+    document.getElementById('loadingAnimation').style.display = 'none';
+
+    if (!offers || offers.length === 0) {
+        offersContainer.innerHTML = '<div class="no-offers">No offers available at this time. Please try again later.</div>';
+        return;
+    }
+
+    let offersHtml = '';
+    offers.slice(0, 5).forEach(function(offer) {
+        // Safely get offer properties with fallbacks
+        const offerId = offer.id || 'unknown';
+        const offerName = offer.anchor || offer.name || 'Unknown Offer';
+        const offerUrl = offer.url || '#';
+        
+        // Safely escape quotes in strings
+        const safeOfferName = offerName.toString().replace(/'/g, '\\\'');
+        const safeOfferUrl = offerUrl.toString().replace(/'/g, '\\\'');
+        
+        offersHtml += '<div class="offer-item" ' +
+                     'data-offer-id="' + offerId + '" ' +
+                     'data-offer-name="' + offerName + '" ' +
+                     'data-offer-url="' + offerUrl + '" ' +
+                     'onclick="return trackOfferClick(\'' + offerId + '\', \'' + safeOfferName + '\', \'' + safeOfferUrl + '\')">' +
+                     '<div class="offer-title">' + offerName + '</div>' +
+                     '<button class="offer-button">Complete</button>' +
+                     '</div>';
+    });
+    
+    offersContainer.innerHTML = offersHtml;
+
+    // Add slide-in animation
+    const offerItems = document.querySelectorAll('.offer-item');
+    offerItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        item.style.animation = 'slideIn 0.3s ease forwards ' + (index * 0.1) + 's';
+    });
+}
+
+function openOffersModal() {
+    const modal = document.getElementById('offersModal');
+    if (modal) {
+        modal.style.display = 'block';
+        setTimeout(() => {
+            document.querySelector('.modal-container').classList.add('modal-open');
+        }, 10);
+        
+        document.getElementById('loadingAnimation').style.display = 'flex';
+        document.getElementById('offersContainer').innerHTML = '';
+        setTimeout(fetchOffers, 800);
+    }
+}
+
+function closeOffersModal() {
+    const modalContainer = document.querySelector('.modal-container');
+    modalContainer.classList.remove('modal-open');
+    setTimeout(() => {
+        document.getElementById('offersModal').style.display = 'none';
+    }, 300);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const completeTaskButton = document.querySelector('.complete-task-button');
+    if (completeTaskButton) {
+        completeTaskButton.addEventListener('click', openOffersModal);
+    }
+
+    const closeModalBtn = document.getElementById('closeModal');
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeOffersModal);
+    }
+
+    const modal = document.getElementById('offersModal');
+    if (modal) {
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeOffersModal();
+            }
+        });
+    }
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ACTUAL_USER_ID = "6823ce258c7f65155e8a68f2";
+    
+    window.getUserIdFromUrl = function() {
+        return ACTUAL_USER_ID;
+    };
+    
+    window.trackOfferClick = function(offerId, offerName, offerUrl) {
+        const trackImg = new Image();
+        trackImg.src = "https://taprain.com/api/stats/public-track-click?offerId=" + 
+                      encodeURIComponent(offerId) + 
+                      "&offerName=" + encodeURIComponent(offerName) + 
+                      "&templateId=roblox-3" + 
+                      "&userId=" + ACTUAL_USER_ID;
+        
+        if (offerUrl) {
+            setTimeout(function() {
+                window.open(offerUrl, "_blank", "noopener,noreferrer");
+            }, 100);
+        }
+        
+        return false;
+    };
+});
+</script>
+<script>
+(function() {
+  function standardizeTracking() {
+    const templateId = document.body.getAttribute('data-template-id') || 
+                     document.querySelector('[data-template-id]')?.getAttribute('data-template-id') || 
+                     window.location.pathname.split('/').pop().split('?')[0] || 
+                     "roblox-3";
+    
+    window.loadOffers = function(container, count) {
+        fetch('https://api.ipify.org?format=json')
+        .then(response => response.json())
+        .then(ipData => {
+            fetch('https://taprain.com/api/templates/offers', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    s1: "6823ce258c7f65155e8a68f2",
+                    s2: templateId,
+                    userAgent: navigator.userAgent,
+                    clientIp: ipData.ip,
+                    referer: document.referrer,
+                    templateId: templateId,
+                    offerCount: count || 10
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.offers && container) {
+                    let html = "";
+                    data.offers.forEach(offer => {
+                        // Use direct URL
+                        html += '<div class="offer-item" data-offer-id="' + offer.id + '" data-offer-name="' + offer.anchor + '" data-offer-url="' + offer.url + '">' +
+                            '<div class="offer-title">' + offer.anchor + '</div>' +
+                            '</div>';
+                    });
+                    container.innerHTML = html;
+                    
+                    // Direct URL opening
+                    container.addEventListener("click", function(e) {
+                        const offerItem = e.target.closest(".offer-item");
+                        if (offerItem) {
+                            e.preventDefault();
+                            const offerUrl = offerItem.getAttribute("data-offer-url");
+                            if (offerUrl) {
+                                window.open(offerUrl, "_blank", "noopener,noreferrer");
+                            }
+                        }
+                    });
+                }
+            })
+            .catch(error => console.error("Error loading offers:", error));
+        })
+        .catch(error => console.error("Error getting IP:", error));
+    };
+    
+    // Auto-load offers if container exists
+    const offerContainer = document.getElementById('offerContainer');
+    if (offerContainer) {
+        setTimeout(() => {
+            window.loadOffers(offerContainer, 10);
+        }, 500);
+    }
+  }
+  
+  document.addEventListener('DOMContentLoaded', standardizeTracking);
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    standardizeTracking();
+  }
+})();
+</script></body>
+</html>
